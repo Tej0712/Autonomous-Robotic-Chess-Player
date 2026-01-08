@@ -98,3 +98,15 @@ data/yolo_datasets/chess_dataset/images/
 build/
 devel/
 logs/
+# Demo files
+*.pptx
+*.pdf
+
+# Binaries
+bin/stockfish*
+bin/*.exe
+
+# Large assets
+*.zip
+*.tar
+
