@@ -1,0 +1,43 @@
+<launch>
+  <!-- Arguments -->
+  <arg name="sim" default="true"/>
+  <arg name="robot_ip" default="192.168.1.100" unless="$(arg sim)"/>
+  <arg name="chess_robot" default=""/> <!-- Empty for normal mode, "test" for test mode -->
+  
+  <!-- Project paths -->
+  <arg name="project_root" default="$(find chess_robot_ros)/../../../../.."/>
+  
+  <!-- Launch the reference simulator when in simulation mode -->
+  <node if="$(arg sim)" name="robot_sim" pkg="chess_robot_ros" type="reference_simulator_wrapper.py" output="screen">
+    <param name="project_root" value="$(arg project_root)"/>
+  </node>
+  
+  <!-- Load UR10e driver (only when not in sim mode) -->
+  <group unless="$(arg sim)">
+    <include file="$(find ur_robot_driver)/launch/ur10e_bringup.launch">
+      <arg name="robot_ip" value="$(arg robot_ip)"/>
+    </include>
+  </group>
+
+  <!-- Load Robotiq gripper driver with correct launch file -->
+  <include file="$(find robotiq_2f_gripper_control)/launch/robotiq_action_server.launch"/>
+
+  <!-- For visualization in simulation mode -->
+  <group if="$(arg sim)">
+    <!-- Robot state publisher for gripper -->
+    <param name="robot_description" command="$(find xacro)/xacro $(find robotiq_2f_85_gripper_visualization)/urdf/robotiq_arg2f_85_model.xacro"/>
+    <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher">
+      <param name="publish_frequency" type="double" value="100.0"/>
+    </node>
+    <node name="joint_state_publisher" pkg="joint_state_publisher" type="joint_state_publisher">
+      <rosparam param="source_list">[/joint_states]</rosparam>
+    </node>
+  </group>
+  
+  <!-- Launch the reference chess robot node -->
+  <node name="chess_robot" pkg="chess_robot_ros" type="reference_main_wrapper.py" output="screen">
+    <param name="project_root" value="$(arg project_root)"/>
+    <param name="chess_robot" value="$(arg chess_robot)"/>
+  </node>
+  
+</launch>

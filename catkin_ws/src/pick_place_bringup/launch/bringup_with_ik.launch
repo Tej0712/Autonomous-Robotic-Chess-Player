@@ -1,0 +1,12 @@
+<launch>
+  <arg name="board_frame" default="board"/>
+  
+  <node name="board_mapper" pkg="board_mapping" type="board_mapper.py" output="screen"/>
+  
+  <node name="gripper_server" pkg="gripper_server" type="gripper_control_server.py" output="screen"/>
+  
+  <node name="ik_solver" pkg="pick_place_core" type="ik_solver_node.py" output="screen"/>
+  
+  <node name="pick_place_executor_with_ik" pkg="pick_place_core" type="executor_with_ik.py" output="screen"/>
+</launch>
+

@@ -1,0 +1,100 @@
+.DS_Store
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+.venv
+.venv/
+venv/
+venv
+
+test_results/
+
+
+# YOLO training outputs
+runs/
+*.pt
+*.pth
+*.weights
+
+# Dataset cache files
+*.cache
+labels.cache
+
+# Generated images and outputs (but keep original dataset images)
+!data/yolo_datasets/*/images/*.jpg
+!data/yolo_datasets/*/images/*.png
+!data/yolo_datasets/*/images/*.jpeg
+!data/yolo_datasets/*/images/*.bmp
+!data/yolo_datasets/*/images/*.tiff
+*.jpg
+*.jpeg
+*.bmp
+*.tiff
+
+# Log files (but keep important config files)
+!data/chess_dataset/tools/*.py
+!data/chess_dataset/data.yaml
+!data/yolo_datasets/*/data.yaml
+*.log
+*.txt
+
+# Temporary files
+*.tmp
+*.temp
+*~
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Roboflow data
+data/chess_dataset/roboflow/
+.history/
+data/capture_yolo/images
+data/capture_yolo/labels
+# Raw data
+data/capture_raw
+
+# Keep this file 
+!Model/Retrained_best.pt
+!data/
+!data/chess_dataset/roboflow/
+!data/chess_dataset/roboflow/**/*.jpg
+!data/chess_dataset/roboflow/**/*.JPG
+!data/chess_dataset/roboflow/**/*.jpeg
+!data/chess_dataset/roboflow/**/*.txt
+stashfolder/
+
+/data/capture_yolo/w_v1/
+vision_data/
+data/yolo_datasets/chess_dataset/images/
+!CmakeLists.txt
+/catkin_ws/build/
+/catkin_ws/devel/
+/catkin_ws/.catkin_tools/
+build/
+devel/
+logs/

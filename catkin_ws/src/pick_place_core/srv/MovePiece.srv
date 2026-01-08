@@ -1,0 +1,8 @@
+string from_square
+string to_square
+float64 z_pick
+float64 z_place
+float64 yaw
+---
+bool success
+string message

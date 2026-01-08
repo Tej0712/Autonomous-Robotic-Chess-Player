@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>board_mapping</name>
+  <version>0.1.0</version>
+  <description>Map chess squares (e2, e4) to PoseStamped via a board TF frame (simplified - no tf dependencies).</description>
+
+  <maintainer email="umeshsaiteja.poola@gmail.com">Umesh Sai Teja Poola</maintainer>
+  <author>Umesh Sai Teja Poola</author>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+
+  <build_depend>message_generation</build_depend>
+  <build_depend>rospy</build_depend>
+  <build_depend>geometry_msgs</build_depend>
+  <build_depend>std_msgs</build_depend>
+
+  <exec_depend>message_runtime</exec_depend>
+  <exec_depend>rospy</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+</package>

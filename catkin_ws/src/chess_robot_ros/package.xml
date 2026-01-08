@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>chess_robot_ros</name>
+  <version>1.0.0</version>
+  <description>ROS integration for chess robot system (simplified - no vision dependencies)</description>
+
+  <maintainer email="abhay@iastate.edu">Abhay Prasanna Rao</maintainer>
+  <maintainer email="logan@iastate.edu">Logan Becker</maintainer>
+  <maintainer email="umesh@iastate.edu">Umesh Sai Teja Poola</maintainer>
+  <maintainer email="neha@iastate.edu">Neha Tirunagiri</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+  
+  <build_depend>rospy</build_depend>
+  <build_depend>std_msgs</build_depend>
+  <build_depend>geometry_msgs</build_depend>
+  <build_depend>chess_robot_msgs</build_depend>
+  
+  <exec_depend>rospy</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>chess_robot_msgs</exec_depend>
+
+  <export>
+  </export>
+</package>

@@ -1,0 +1,6 @@
+# Request
+---
+# Response
+bool success
+chess_robot_msgs/GameState game_state
+string error_message

@@ -1,0 +1,32 @@
+{
+  "timestamp": 1762823778.6182332,
+  "vision_results": {
+    "success": true,
+    "fen": "8/8/8/8/8/8/8/8",
+    "confidence": 0.8,
+    "method_used": "pawn_fallback",
+    "fallback_active": false,
+    "detected_pieces": [],
+    "corners": [
+      [
+        605,
+        299
+      ],
+      [
+        894,
+        295
+      ],
+      [
+        967,
+        521
+      ],
+      [
+        569,
+        511
+      ]
+    ],
+    "error_message": ""
+  },
+  "frame_path": "/Users/abhay/Desktop/Fall_2025/COMS402/sd07_joseph_hoane_1/test_results/live_detection/frame_auto_20251110_191618_559007",
+  "capture_type": "auto"
+}

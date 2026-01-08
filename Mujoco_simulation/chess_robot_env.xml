@@ -1,0 +1,370 @@
+<?xml version="1.0" ?>
+<mujoco model="chess_robot">
+    <compiler angle="radian" autolimits="true"/>
+    
+    <visual>
+        <rgba haze="0.15 0.25 0.35 1"/>
+        <quality shadowsize="2048"/>
+        <map stiffness="700" shadowclip="0.5"/>
+    </visual>
+    
+    <asset>
+        <!-- Chess board textures -->
+        <texture name="light_wood" type="2d" builtin="checker" rgb1="0.94 0.85 0.69" rgb2="0.94 0.85 0.69" width="512" height="512"/>
+        <texture name="dark_wood" type="2d" builtin="checker" rgb1="0.71 0.53 0.39" rgb2="0.71 0.53 0.39" width="512" height="512"/>
+        <texture name="board_border" type="2d" builtin="flat" rgb1="0.4 0.2 0.1" width="512" height="512"/>
+        
+        <material name="light_square" texture="light_wood" rgba="1 1 1 1"/>
+        <material name="dark_square" texture="dark_wood" rgba="1 1 1 1"/>
+        <material name="border" texture="board_border" rgba="1 1 1 1"/>
+        
+        <!-- Piece materials -->
+        <material name="white_piece" rgba="0.9 0.9 0.8 1" shininess="0.3"/>
+        <material name="black_piece" rgba="0.2 0.2 0.2 1" shininess="0.3"/>
+        
+        <!-- Robot material -->
+        <material name="robot" rgba="0.7 0.7 0.8 1"/>
+    </asset>
+    
+    <worldbody>
+        <!-- Lighting -->
+        <light pos="0 0 3" dir="0 0 -1" diffuse="0.8 0.8 0.8"/>
+        <light pos="1 1 2" dir="-1 -1 -1" diffuse="0.4 0.4 0.4"/>
+        
+        <!-- Ground -->
+        <geom name="ground" type="plane" size="2 2 0.1" rgba="0.3 0.5 0.3 1" pos="0 0 0"/>
+        
+        <!-- Chess board base -->
+        <body name="chess_board" pos="0.6 0 0.05">
+            <!-- Border -->
+            <geom name="board_border" type="box" size="0.45 0.45 0.02" material="border" pos="0 0 0"/>
+            
+            <!-- Chess squares -->
+            <geom name="square_a1" type="box" size="0.05 0.05 0.005" 
+                  material="light_square" pos="-0.35000000000000003 0.35000000000000003 0.025"/>
+            <geom name="square_b1" type="box" size="0.05 0.05 0.005" 
+                  material="dark_square" pos="-0.25 0.35000000000000003 0.025"/>
+            <geom name="square_c1" type="box" size="0.05 0.05 0.005" 
+                  material="light_square" pos="-0.15000000000000002 0.35000000000000003 0.025"/>
+            <geom name="square_d1" type="box" size="0.05 0.05 0.005" 
+                  material="dark_square" pos="-0.05 0.35000000000000003 0.025"/>
+            <geom name="square_e1" type="box" size="0.05 0.05 0.005" 
+                  material="light_square" pos="0.05 0.35000000000000003 0.025"/>
+            <geom name="square_f1" type="box" size="0.05 0.05 0.005" 
+                  material="dark_square" pos="0.15000000000000002 0.35000000000000003 0.025"/>
+            <geom name="square_g1" type="box" size="0.05 0.05 0.005" 
+                  material="light_square" pos="0.25 0.35000000000000003 0.025"/>
+            <geom name="square_h1" type="box" size="0.05 0.05 0.005" 
+                  material="dark_square" pos="0.35000000000000003 0.35000000000000003 0.025"/>
+            <geom name="square_a2" type="box" size="0.05 0.05 0.005" 
+                  material="dark_square" pos="-0.35000000000000003 0.25 0.025"/>
+            <geom name="square_b2" type="box" size="0.05 0.05 0.005" 
+                  material="light_square" pos="-0.25 0.25 0.025"/>
+            <geom name="square_c2" type="box" size="0.05 0.05 0.005" 
+                  material="dark_square" pos="-0.15000000000000002 0.25 0.025"/>
+            <geom name="square_d2" type="box" size="0.05 0.05 0.005" 
+                  material="light_square" pos="-0.05 0.25 0.025"/>
+            <geom name="square_e2" type="box" size="0.05 0.05 0.005" 
+                  material="dark_square" pos="0.05 0.25 0.025"/>
+            <geom name="square_f2" type="box" size="0.05 0.05 0.005" 
+                  material="light_square" pos="0.15000000000000002 0.25 0.025"/>
+            <geom name="square_g2" type="box" size="0.05 0.05 0.005" 
+                  material="dark_square" pos="0.25 0.25 0.025"/>
+            <geom name="square_h2" type="box" size="0.05 0.05 0.005" 
+                  material="light_square" pos="0.35000000000000003 0.25 0.025"/>
+            <geom name="square_a3" type="box" size="0.05 0.05 0.005" 
+                  material="light_square" pos="-0.35000000000000003 0.15000000000000002 0.025"/>
+            <geom name="square_b3" type="box" size="0.05 0.05 0.005" 
+                  material="dark_square" pos="-0.25 0.15000000000000002 0.025"/>
+            <geom name="square_c3" type="box" size="0.05 0.05 0.005" 
+                  material="light_square" pos="-0.15000000000000002 0.15000000000000002 0.025"/>
+            <geom name="square_d3" type="box" size="0.05 0.05 0.005" 
+                  material="dark_square" pos="-0.05 0.15000000000000002 0.025"/>
+            <geom name="square_e3" type="box" size="0.05 0.05 0.005" 
+                  material="light_square" pos="0.05 0.15000000000000002 0.025"/>
+            <geom name="square_f3" type="box" size="0.05 0.05 0.005" 
+                  material="dark_square" pos="0.15000000000000002 0.15000000000000002 0.025"/>
+            <geom name="square_g3" type="box" size="0.05 0.05 0.005" 
+                  material="light_square" pos="0.25 0.15000000000000002 0.025"/>
+            <geom name="square_h3" type="box" size="0.05 0.05 0.005" 
+                  material="dark_square" pos="0.35000000000000003 0.15000000000000002 0.025"/>
+            <geom name="square_a4" type="box" size="0.05 0.05 0.005" 
+                  material="dark_square" pos="-0.35000000000000003 0.05 0.025"/>
+            <geom name="square_b4" type="box" size="0.05 0.05 0.005" 
+                  material="light_square" pos="-0.25 0.05 0.025"/>
+            <geom name="square_c4" type="box" size="0.05 0.05 0.005" 
+                  material="dark_square" pos="-0.15000000000000002 0.05 0.025"/>
+            <geom name="square_d4" type="box" size="0.05 0.05 0.005" 
+                  material="light_square" pos="-0.05 0.05 0.025"/>
+            <geom name="square_e4" type="box" size="0.05 0.05 0.005" 
+                  material="dark_square" pos="0.05 0.05 0.025"/>
+            <geom name="square_f4" type="box" size="0.05 0.05 0.005" 
+                  material="light_square" pos="0.15000000000000002 0.05 0.025"/>
+            <geom name="square_g4" type="box" size="0.05 0.05 0.005" 
+                  material="dark_square" pos="0.25 0.05 0.025"/>
+            <geom name="square_h4" type="box" size="0.05 0.05 0.005" 
+                  material="light_square" pos="0.35000000000000003 0.05 0.025"/>
+            <geom name="square_a5" type="box" size="0.05 0.05 0.005" 
+                  material="light_square" pos="-0.35000000000000003 -0.05 0.025"/>
+            <geom name="square_b5" type="box" size="0.05 0.05 0.005" 
+                  material="dark_square" pos="-0.25 -0.05 0.025"/>
+            <geom name="square_c5" type="box" size="0.05 0.05 0.005" 
+                  material="light_square" pos="-0.15000000000000002 -0.05 0.025"/>
+            <geom name="square_d5" type="box" size="0.05 0.05 0.005" 
+                  material="dark_square" pos="-0.05 -0.05 0.025"/>
+            <geom name="square_e5" type="box" size="0.05 0.05 0.005" 
+                  material="light_square" pos="0.05 -0.05 0.025"/>
+            <geom name="square_f5" type="box" size="0.05 0.05 0.005" 
+                  material="dark_square" pos="0.15000000000000002 -0.05 0.025"/>
+            <geom name="square_g5" type="box" size="0.05 0.05 0.005" 
+                  material="light_square" pos="0.25 -0.05 0.025"/>
+            <geom name="square_h5" type="box" size="0.05 0.05 0.005" 
+                  material="dark_square" pos="0.35000000000000003 -0.05 0.025"/>
+            <geom name="square_a6" type="box" size="0.05 0.05 0.005" 
+                  material="dark_square" pos="-0.35000000000000003 -0.15000000000000002 0.025"/>
+            <geom name="square_b6" type="box" size="0.05 0.05 0.005" 
+                  material="light_square" pos="-0.25 -0.15000000000000002 0.025"/>
+            <geom name="square_c6" type="box" size="0.05 0.05 0.005" 
+                  material="dark_square" pos="-0.15000000000000002 -0.15000000000000002 0.025"/>
+            <geom name="square_d6" type="box" size="0.05 0.05 0.005" 
+                  material="light_square" pos="-0.05 -0.15000000000000002 0.025"/>
+            <geom name="square_e6" type="box" size="0.05 0.05 0.005" 
+                  material="dark_square" pos="0.05 -0.15000000000000002 0.025"/>
+            <geom name="square_f6" type="box" size="0.05 0.05 0.005" 
+                  material="light_square" pos="0.15000000000000002 -0.15000000000000002 0.025"/>
+            <geom name="square_g6" type="box" size="0.05 0.05 0.005" 
+                  material="dark_square" pos="0.25 -0.15000000000000002 0.025"/>
+            <geom name="square_h6" type="box" size="0.05 0.05 0.005" 
+                  material="light_square" pos="0.35000000000000003 -0.15000000000000002 0.025"/>
+            <geom name="square_a7" type="box" size="0.05 0.05 0.005" 
+                  material="light_square" pos="-0.35000000000000003 -0.25 0.025"/>
+            <geom name="square_b7" type="box" size="0.05 0.05 0.005" 
+                  material="dark_square" pos="-0.25 -0.25 0.025"/>
+            <geom name="square_c7" type="box" size="0.05 0.05 0.005" 
+                  material="light_square" pos="-0.15000000000000002 -0.25 0.025"/>
+            <geom name="square_d7" type="box" size="0.05 0.05 0.005" 
+                  material="dark_square" pos="-0.05 -0.25 0.025"/>
+            <geom name="square_e7" type="box" size="0.05 0.05 0.005" 
+                  material="light_square" pos="0.05 -0.25 0.025"/>
+            <geom name="square_f7" type="box" size="0.05 0.05 0.005" 
+                  material="dark_square" pos="0.15000000000000002 -0.25 0.025"/>
+            <geom name="square_g7" type="box" size="0.05 0.05 0.005" 
+                  material="light_square" pos="0.25 -0.25 0.025"/>
+            <geom name="square_h7" type="box" size="0.05 0.05 0.005" 
+                  material="dark_square" pos="0.35000000000000003 -0.25 0.025"/>
+            <geom name="square_a8" type="box" size="0.05 0.05 0.005" 
+                  material="dark_square" pos="-0.35000000000000003 -0.35000000000000003 0.025"/>
+            <geom name="square_b8" type="box" size="0.05 0.05 0.005" 
+                  material="light_square" pos="-0.25 -0.35000000000000003 0.025"/>
+            <geom name="square_c8" type="box" size="0.05 0.05 0.005" 
+                  material="dark_square" pos="-0.15000000000000002 -0.35000000000000003 0.025"/>
+            <geom name="square_d8" type="box" size="0.05 0.05 0.005" 
+                  material="light_square" pos="-0.05 -0.35000000000000003 0.025"/>
+            <geom name="square_e8" type="box" size="0.05 0.05 0.005" 
+                  material="dark_square" pos="0.05 -0.35000000000000003 0.025"/>
+            <geom name="square_f8" type="box" size="0.05 0.05 0.005" 
+                  material="light_square" pos="0.15000000000000002 -0.35000000000000003 0.025"/>
+            <geom name="square_g8" type="box" size="0.05 0.05 0.005" 
+                  material="dark_square" pos="0.25 -0.35000000000000003 0.025"/>
+            <geom name="square_h8" type="box" size="0.05 0.05 0.005" 
+                  material="light_square" pos="0.35000000000000003 -0.35000000000000003 0.025"/>
+        </body>
+        
+        <!-- Robot arm -->
+        <body name="robot_base" pos="0 -0.8 0.1">
+            <geom name="base" type="cylinder" size="0.08 0.05" material="robot"/>
+            <joint name="base_joint" type="hinge" axis="0 0 1" range="-3.14 3.14"/>
+            
+            <body name="shoulder" pos="0 0 0.1">
+                <geom name="shoulder_link" type="capsule" size="0.03 0.15" material="robot"/>
+                <joint name="shoulder_joint" type="hinge" axis="0 1 0" range="-3.14 3.14"/>
+                
+                <body name="elbow" pos="0 0 0.3">
+                    <geom name="elbow_link" type="capsule" size="0.025 0.12" material="robot"/>
+                    <joint name="elbow_joint" type="hinge" axis="0 1 0" range="-3.14 3.14"/>
+                    
+                    <body name="wrist" pos="0 0 0.25">
+                        <geom name="wrist_link" type="capsule" size="0.02 0.08" material="robot"/>
+                        <joint name="wrist_joint_1" type="hinge" axis="0 1 0" range="-3.14 3.14"/>
+                        <joint name="wrist_joint_2" type="hinge" axis="1 0 0" range="-3.14 3.14"/>
+                        <joint name="wrist_joint_3" type="hinge" axis="0 0 1" range="-3.14 3.14"/>
+                        
+                        <body name="end_effector" pos="0 0 0.15">
+                            <geom name="gripper" type="box" size="0.02 0.01 0.03" material="robot"/>
+                        </body>
+                    </body>
+                </body>
+            </body>
+        </body>
+
+        <body name="piece_a8" pos="0.24999999999999994 0.35000000000000003 0.14">
+            <geom name="piece_a8_geom" type="cylinder" size="0.03 0.06" 
+                  material="black_piece"/>
+            <freejoint name="piece_a8_joint"/>
+        </body>
+        <body name="piece_b8" pos="0.35 0.35000000000000003 0.15000000000000002">
+            <geom name="piece_b8_geom" type="cylinder" size="0.03 0.07" 
+                  material="black_piece"/>
+            <freejoint name="piece_b8_joint"/>
+        </body>
+        <body name="piece_c8" pos="0.44999999999999996 0.35000000000000003 0.16">
+            <geom name="piece_c8_geom" type="cylinder" size="0.03 0.08" 
+                  material="black_piece"/>
+            <freejoint name="piece_c8_joint"/>
+        </body>
+        <body name="piece_d8" pos="0.5499999999999999 0.35000000000000003 0.16999999999999998">
+            <geom name="piece_d8_geom" type="cylinder" size="0.03 0.09" 
+                  material="black_piece"/>
+            <freejoint name="piece_d8_joint"/>
+        </body>
+        <body name="piece_e8" pos="0.65 0.35000000000000003 0.18">
+            <geom name="piece_e8_geom" type="cylinder" size="0.03 0.1" 
+                  material="black_piece"/>
+            <freejoint name="piece_e8_joint"/>
+        </body>
+        <body name="piece_f8" pos="0.75 0.35000000000000003 0.16">
+            <geom name="piece_f8_geom" type="cylinder" size="0.03 0.08" 
+                  material="black_piece"/>
+            <freejoint name="piece_f8_joint"/>
+        </body>
+        <body name="piece_g8" pos="0.85 0.35000000000000003 0.15000000000000002">
+            <geom name="piece_g8_geom" type="cylinder" size="0.03 0.07" 
+                  material="black_piece"/>
+            <freejoint name="piece_g8_joint"/>
+        </body>
+        <body name="piece_h8" pos="0.95 0.35000000000000003 0.14">
+            <geom name="piece_h8_geom" type="cylinder" size="0.03 0.06" 
+                  material="black_piece"/>
+            <freejoint name="piece_h8_joint"/>
+        </body>
+        <body name="piece_a7" pos="0.24999999999999994 0.25 0.12">
+            <geom name="piece_a7_geom" type="cylinder" size="0.03 0.04" 
+                  material="black_piece"/>
+            <freejoint name="piece_a7_joint"/>
+        </body>
+        <body name="piece_b7" pos="0.35 0.25 0.12">
+            <geom name="piece_b7_geom" type="cylinder" size="0.03 0.04" 
+                  material="black_piece"/>
+            <freejoint name="piece_b7_joint"/>
+        </body>
+        <body name="piece_c7" pos="0.44999999999999996 0.25 0.12">
+            <geom name="piece_c7_geom" type="cylinder" size="0.03 0.04" 
+                  material="black_piece"/>
+            <freejoint name="piece_c7_joint"/>
+        </body>
+        <body name="piece_d7" pos="0.5499999999999999 0.25 0.12">
+            <geom name="piece_d7_geom" type="cylinder" size="0.03 0.04" 
+                  material="black_piece"/>
+            <freejoint name="piece_d7_joint"/>
+        </body>
+        <body name="piece_e7" pos="0.65 0.25 0.12">
+            <geom name="piece_e7_geom" type="cylinder" size="0.03 0.04" 
+                  material="black_piece"/>
+            <freejoint name="piece_e7_joint"/>
+        </body>
+        <body name="piece_f7" pos="0.75 0.25 0.12">
+            <geom name="piece_f7_geom" type="cylinder" size="0.03 0.04" 
+                  material="black_piece"/>
+            <freejoint name="piece_f7_joint"/>
+        </body>
+        <body name="piece_g7" pos="0.85 0.25 0.12">
+            <geom name="piece_g7_geom" type="cylinder" size="0.03 0.04" 
+                  material="black_piece"/>
+            <freejoint name="piece_g7_joint"/>
+        </body>
+        <body name="piece_h7" pos="0.95 0.25 0.12">
+            <geom name="piece_h7_geom" type="cylinder" size="0.03 0.04" 
+                  material="black_piece"/>
+            <freejoint name="piece_h7_joint"/>
+        </body>
+        <body name="piece_a2" pos="0.24999999999999994 -0.25 0.12">
+            <geom name="piece_a2_geom" type="cylinder" size="0.03 0.04" 
+                  material="white_piece"/>
+            <freejoint name="piece_a2_joint"/>
+        </body>
+        <body name="piece_b2" pos="0.35 -0.25 0.12">
+            <geom name="piece_b2_geom" type="cylinder" size="0.03 0.04" 
+                  material="white_piece"/>
+            <freejoint name="piece_b2_joint"/>
+        </body>
+        <body name="piece_c2" pos="0.44999999999999996 -0.25 0.12">
+            <geom name="piece_c2_geom" type="cylinder" size="0.03 0.04" 
+                  material="white_piece"/>
+            <freejoint name="piece_c2_joint"/>
+        </body>
+        <body name="piece_d2" pos="0.5499999999999999 -0.25 0.12">
+            <geom name="piece_d2_geom" type="cylinder" size="0.03 0.04" 
+                  material="white_piece"/>
+            <freejoint name="piece_d2_joint"/>
+        </body>
+        <body name="piece_e2" pos="0.65 -0.25 0.12">
+            <geom name="piece_e2_geom" type="cylinder" size="0.03 0.04" 
+                  material="white_piece"/>
+            <freejoint name="piece_e2_joint"/>
+        </body>
+        <body name="piece_f2" pos="0.75 -0.25 0.12">
+            <geom name="piece_f2_geom" type="cylinder" size="0.03 0.04" 
+                  material="white_piece"/>
+            <freejoint name="piece_f2_joint"/>
+        </body>
+        <body name="piece_g2" pos="0.85 -0.25 0.12">
+            <geom name="piece_g2_geom" type="cylinder" size="0.03 0.04" 
+                  material="white_piece"/>
+            <freejoint name="piece_g2_joint"/>
+        </body>
+        <body name="piece_h2" pos="0.95 -0.25 0.12">
+            <geom name="piece_h2_geom" type="cylinder" size="0.03 0.04" 
+                  material="white_piece"/>
+            <freejoint name="piece_h2_joint"/>
+        </body>
+        <body name="piece_a1" pos="0.24999999999999994 -0.35000000000000003 0.14">
+            <geom name="piece_a1_geom" type="cylinder" size="0.03 0.06" 
+                  material="white_piece"/>
+            <freejoint name="piece_a1_joint"/>
+        </body>
+        <body name="piece_b1" pos="0.35 -0.35000000000000003 0.15000000000000002">
+            <geom name="piece_b1_geom" type="cylinder" size="0.03 0.07" 
+                  material="white_piece"/>
+            <freejoint name="piece_b1_joint"/>
+        </body>
+        <body name="piece_c1" pos="0.44999999999999996 -0.35000000000000003 0.16">
+            <geom name="piece_c1_geom" type="cylinder" size="0.03 0.08" 
+                  material="white_piece"/>
+            <freejoint name="piece_c1_joint"/>
+        </body>
+        <body name="piece_d1" pos="0.5499999999999999 -0.35000000000000003 0.16999999999999998">
+            <geom name="piece_d1_geom" type="cylinder" size="0.03 0.09" 
+                  material="white_piece"/>
+            <freejoint name="piece_d1_joint"/>
+        </body>
+        <body name="piece_e1" pos="0.65 -0.35000000000000003 0.18">
+            <geom name="piece_e1_geom" type="cylinder" size="0.03 0.1" 
+                  material="white_piece"/>
+            <freejoint name="piece_e1_joint"/>
+        </body>
+        <body name="piece_f1" pos="0.75 -0.35000000000000003 0.16">
+            <geom name="piece_f1_geom" type="cylinder" size="0.03 0.08" 
+                  material="white_piece"/>
+            <freejoint name="piece_f1_joint"/>
+        </body>
+        <body name="piece_g1" pos="0.85 -0.35000000000000003 0.15000000000000002">
+            <geom name="piece_g1_geom" type="cylinder" size="0.03 0.07" 
+                  material="white_piece"/>
+            <freejoint name="piece_g1_joint"/>
+        </body>
+        <body name="piece_h1" pos="0.95 -0.35000000000000003 0.14">
+            <geom name="piece_h1_geom" type="cylinder" size="0.03 0.06" 
+                  material="white_piece"/>
+            <freejoint name="piece_h1_joint"/>
+        </body>
+    </worldbody>
+    
+    <actuator>
+        <position name="base_actuator" joint="base_joint" kp="1000"/>
+        <position name="shoulder_actuator" joint="shoulder_joint" kp="1000"/>
+        <position name="elbow_actuator" joint="elbow_joint" kp="1000"/>
+        <position name="wrist_1_actuator" joint="wrist_joint_1" kp="1000"/>
+        <position name="wrist_2_actuator" joint="wrist_joint_2" kp="1000"/>
+        <position name="wrist_3_actuator" joint="wrist_joint_3" kp="1000"/>
+    </actuator>
+</mujoco>

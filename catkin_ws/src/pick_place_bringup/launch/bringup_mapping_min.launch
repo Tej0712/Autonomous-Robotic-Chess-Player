@@ -1,0 +1,8 @@
+<launch>
+  <!-- Static transform publisher (optional - board_mapping works without tf) -->
+  <!-- <node pkg="tf2_ros" type="static_transform_publisher" name="board_tf"
+        args="0.35 0.20 0 0 0 0 1 base_link board"/> -->
+  
+  <node pkg="board_mapping" type="board_mapper.py" name="board_mapper" output="screen"/>
+  <node pkg="gripper_server" type="gripper_control_server.py" name="gripper_server" output="screen"/>
+</launch>

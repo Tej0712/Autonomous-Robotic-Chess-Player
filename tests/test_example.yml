@@ -1,0 +1,38 @@
+name: Example Test Suite
+description: Simple test cases for demonstration
+
+tests:
+  - name: Test basic math
+    type: assert
+    assertions:
+      - expression: "2 + 2 == 4"
+        expected: true
+      - expression: "10 > 5"
+        expected: true
+      - expression: "len('hello') == 5"
+        expected: true
+
+  - name: Test string operations
+    type: assert
+    assertions:
+      - expression: "'hello'.upper() == 'HELLO'"
+        expected: true
+      - expression: "'test'.startswith('t')"
+        expected: true
+
+  - name: Test list operations
+    type: assert
+    assertions:
+      - expression: "[1, 2, 3][0] == 1"
+        expected: true
+      - expression: "len([1, 2, 3, 4]) == 4"
+        expected: true
+
+  - name: Test dictionary operations
+    type: assert
+    assertions:
+      - expression: "{'a': 1, 'b': 2}['a'] == 1"
+        expected: true
+      - expression: "'b' in {'a': 1, 'b': 2}"
+        expected: true
+

@@ -1,0 +1,5 @@
+string square
+float64 z_pick
+float64 yaw
+---
+geometry_msgs/PoseStamped pose

@@ -1,0 +1,7 @@
+# Request
+chess_robot_msgs/ChessMove move
+---
+# Response
+bool success
+bool move_valid
+string error_message

@@ -1,0 +1,124 @@
+<mujoco model="ur10e chess scene">
+  <include file="ur10e.xml"/>
+
+  <statistic center="0.4 0 0.4" extent="1"/>
+
+  <visual>
+    <headlight diffuse="0.6 0.6 0.6" ambient="0.1 0.1 0.1" specular="0 0 0"/>
+    <rgba haze="0.15 0.25 0.35 1"/>
+    <global azimuth="120" elevation="-20"/>
+  </visual>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072"/>
+    <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3"
+      markrgb="0.8 0.8 0.8" width="300" height="300"/>
+    <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0.2"/>
+    
+    <!-- Chess board materials -->
+    <material name="chess_white" rgba="0.9 0.9 0.8 1"/>
+    <material name="chess_black" rgba="0.3 0.2 0.1 1"/>
+    <material name="chess_border" rgba="0.1 0.1 0.1 1"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0 0 1.5" dir="0 0 -1" directional="true"/>
+    <geom name="floor" size="0 0 0.05" type="plane" material="groundplane"/>
+    
+    <!-- Chess Board - positioned in front of robot -->
+    <body name="chess_board" pos="0.4 0.3 0.05">
+      <!-- Board base -->
+      <geom name="board_base" type="box" size="0.2 0.2 0.01" material="chess_border"/>
+      
+      <!-- Chess squares (8x8 grid) -->
+      <!-- Row 1 (a1-h1) -->
+      <geom name="a1" type="box" size="0.025 0.025 0.005" pos="-0.175 -0.175 0.01" material="chess_white"/>
+      <geom name="b1" type="box" size="0.025 0.025 0.005" pos="-0.125 -0.175 0.01" material="chess_black"/>
+      <geom name="c1" type="box" size="0.025 0.025 0.005" pos="-0.075 -0.175 0.01" material="chess_white"/>
+      <geom name="d1" type="box" size="0.025 0.025 0.005" pos="-0.025 -0.175 0.01" material="chess_black"/>
+      <geom name="e1" type="box" size="0.025 0.025 0.005" pos="0.025 -0.175 0.01" material="chess_white"/>
+      <geom name="f1" type="box" size="0.025 0.025 0.005" pos="0.075 -0.175 0.01" material="chess_black"/>
+      <geom name="g1" type="box" size="0.025 0.025 0.005" pos="0.125 -0.175 0.01" material="chess_white"/>
+      <geom name="h1" type="box" size="0.025 0.025 0.005" pos="0.175 -0.175 0.01" material="chess_black"/>
+      
+      <!-- Row 2 (a2-h2) -->
+      <geom name="a2" type="box" size="0.025 0.025 0.005" pos="-0.175 -0.125 0.01" material="chess_black"/>
+      <geom name="b2" type="box" size="0.025 0.025 0.005" pos="-0.125 -0.125 0.01" material="chess_white"/>
+      <geom name="c2" type="box" size="0.025 0.025 0.005" pos="-0.075 -0.125 0.01" material="chess_black"/>
+      <geom name="d2" type="box" size="0.025 0.025 0.005" pos="-0.025 -0.125 0.01" material="chess_white"/>
+      <geom name="e2" type="box" size="0.025 0.025 0.005" pos="0.025 -0.125 0.01" material="chess_black"/>
+      <geom name="f2" type="box" size="0.025 0.025 0.005" pos="0.075 -0.125 0.01" material="chess_white"/>
+      <geom name="g2" type="box" size="0.025 0.025 0.005" pos="0.125 -0.125 0.01" material="chess_black"/>
+      <geom name="h2" type="box" size="0.025 0.025 0.005" pos="0.175 -0.125 0.01" material="chess_white"/>
+      
+      <!-- Row 3 (a3-h3) -->
+      <geom name="a3" type="box" size="0.025 0.025 0.005" pos="-0.175 -0.075 0.01" material="chess_white"/>
+      <geom name="b3" type="box" size="0.025 0.025 0.005" pos="-0.125 -0.075 0.01" material="chess_black"/>
+      <geom name="c3" type="box" size="0.025 0.025 0.005" pos="-0.075 -0.075 0.01" material="chess_white"/>
+      <geom name="d3" type="box" size="0.025 0.025 0.005" pos="-0.025 -0.075 0.01" material="chess_black"/>
+      <geom name="e3" type="box" size="0.025 0.025 0.005" pos="0.025 -0.075 0.01" material="chess_white"/>
+      <geom name="f3" type="box" size="0.025 0.025 0.005" pos="0.075 -0.075 0.01" material="chess_black"/>
+      <geom name="g3" type="box" size="0.025 0.025 0.005" pos="0.125 -0.075 0.01" material="chess_white"/>
+      <geom name="h3" type="box" size="0.025 0.025 0.005" pos="0.175 -0.075 0.01" material="chess_black"/>
+      
+      <!-- Row 4 (a4-h4) -->
+      <geom name="a4" type="box" size="0.025 0.025 0.005" pos="-0.175 -0.025 0.01" material="chess_black"/>
+      <geom name="b4" type="box" size="0.025 0.025 0.005" pos="-0.125 -0.025 0.01" material="chess_white"/>
+      <geom name="c4" type="box" size="0.025 0.025 0.005" pos="-0.075 -0.025 0.01" material="chess_black"/>
+      <geom name="d4" type="box" size="0.025 0.025 0.005" pos="-0.025 -0.025 0.01" material="chess_white"/>
+      <geom name="e4" type="box" size="0.025 0.025 0.005" pos="0.025 -0.025 0.01" material="chess_black"/>
+      <geom name="f4" type="box" size="0.025 0.025 0.005" pos="0.075 -0.025 0.01" material="chess_white"/>
+      <geom name="g4" type="box" size="0.025 0.025 0.005" pos="0.125 -0.025 0.01" material="chess_black"/>
+      <geom name="h4" type="box" size="0.025 0.025 0.005" pos="0.175 -0.025 0.01" material="chess_white"/>
+      
+      <!-- Row 5 (a5-h5) -->
+      <geom name="a5" type="box" size="0.025 0.025 0.005" pos="-0.175 0.025 0.01" material="chess_white"/>
+      <geom name="b5" type="box" size="0.025 0.025 0.005" pos="-0.125 0.025 0.01" material="chess_black"/>
+      <geom name="c5" type="box" size="0.025 0.025 0.005" pos="-0.075 0.025 0.01" material="chess_white"/>
+      <geom name="d5" type="box" size="0.025 0.025 0.005" pos="-0.025 0.025 0.01" material="chess_black"/>
+      <geom name="e5" type="box" size="0.025 0.025 0.005" pos="0.025 0.025 0.01" material="chess_white"/>
+      <geom name="f5" type="box" size="0.025 0.025 0.005" pos="0.075 0.025 0.01" material="chess_black"/>
+      <geom name="g5" type="box" size="0.025 0.025 0.005" pos="0.125 0.025 0.01" material="chess_white"/>
+      <geom name="h5" type="box" size="0.025 0.025 0.005" pos="0.175 0.025 0.01" material="chess_black"/>
+      
+      <!-- Row 6 (a6-h6) -->
+      <geom name="a6" type="box" size="0.025 0.025 0.005" pos="-0.175 0.075 0.01" material="chess_black"/>
+      <geom name="b6" type="box" size="0.025 0.025 0.005" pos="-0.125 0.075 0.01" material="chess_white"/>
+      <geom name="c6" type="box" size="0.025 0.025 0.005" pos="-0.075 0.075 0.01" material="chess_black"/>
+      <geom name="d6" type="box" size="0.025 0.025 0.005" pos="-0.025 0.075 0.01" material="chess_white"/>
+      <geom name="e6" type="box" size="0.025 0.025 0.005" pos="0.025 0.075 0.01" material="chess_black"/>
+      <geom name="f6" type="box" size="0.025 0.025 0.005" pos="0.075 0.075 0.01" material="chess_white"/>
+      <geom name="g6" type="box" size="0.025 0.025 0.005" pos="0.125 0.075 0.01" material="chess_black"/>
+      <geom name="h6" type="box" size="0.025 0.025 0.005" pos="0.175 0.075 0.01" material="chess_white"/>
+      
+      <!-- Row 7 (a7-h7) -->
+      <geom name="a7" type="box" size="0.025 0.025 0.005" pos="-0.175 0.125 0.01" material="chess_white"/>
+      <geom name="b7" type="box" size="0.025 0.025 0.005" pos="-0.125 0.125 0.01" material="chess_black"/>
+      <geom name="c7" type="box" size="0.025 0.025 0.005" pos="-0.075 0.125 0.01" material="chess_white"/>
+      <geom name="d7" type="box" size="0.025 0.025 0.005" pos="-0.025 0.125 0.01" material="chess_black"/>
+      <geom name="e7" type="box" size="0.025 0.025 0.005" pos="0.025 0.125 0.01" material="chess_white"/>
+      <geom name="f7" type="box" size="0.025 0.025 0.005" pos="0.075 0.125 0.01" material="chess_black"/>
+      <geom name="g7" type="box" size="0.025 0.025 0.005" pos="0.125 0.125 0.01" material="chess_white"/>
+      <geom name="h7" type="box" size="0.025 0.025 0.005" pos="0.175 0.125 0.01" material="chess_black"/>
+      
+      <!-- Row 8 (a8-h8) -->
+      <geom name="a8" type="box" size="0.025 0.025 0.005" pos="-0.175 0.175 0.01" material="chess_black"/>
+      <geom name="b8" type="box" size="0.025 0.025 0.005" pos="-0.125 0.175 0.01" material="chess_white"/>
+      <geom name="c8" type="box" size="0.025 0.025 0.005" pos="-0.075 0.175 0.01" material="chess_black"/>
+      <geom name="d8" type="box" size="0.025 0.025 0.005" pos="-0.025 0.175 0.01" material="chess_white"/>
+      <geom name="e8" type="box" size="0.025 0.025 0.005" pos="0.025 0.175 0.01" material="chess_black"/>
+      <geom name="f8" type="box" size="0.025 0.025 0.005" pos="0.075 0.175 0.01" material="chess_white"/>
+      <geom name="g8" type="box" size="0.025 0.025 0.005" pos="0.125 0.175 0.01" material="chess_black"/>
+      <geom name="h8" type="box" size="0.025 0.025 0.005" pos="0.175 0.175 0.01" material="chess_white"/>
+    </body>
+    
+    <!-- Storage areas for captured pieces -->
+    <body name="white_captured" pos="0.6 0.2 0.1">
+      <geom name="white_storage" type="box" size="0.05 0.05 0.02" material="chess_white"/>
+    </body>
+    
+    <body name="black_captured" pos="0.6 0.4 0.1">
+      <geom name="black_storage" type="box" size="0.05 0.05 0.02" material="chess_black"/>
+    </body>
+  </worldbody>
+</mujoco>

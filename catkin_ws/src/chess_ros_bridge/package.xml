@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>chess_ros_bridge</name>
+  <version>1.0.0</version>
+  <description>ROS bridge connecting vision/chess app to robot control</description>
+
+  <maintainer email="abhay14@iastate.edu">Abhay Prasanna Rao</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+  
+  <build_depend>rospy</build_depend>
+  <build_depend>std_msgs</build_depend>
+  <build_depend>geometry_msgs</build_depend>
+  <build_depend>chess_robot_msgs</build_depend>
+  <build_depend>pick_place_core</build_depend>
+  <build_depend>board_mapping</build_depend>
+  
+  <exec_depend>rospy</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>chess_robot_msgs</exec_depend>
+  <exec_depend>pick_place_core</exec_depend>
+  <exec_depend>board_mapping</exec_depend>
+
+  <export>
+  </export>
+</package>
+

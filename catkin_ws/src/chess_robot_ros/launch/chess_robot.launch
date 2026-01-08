@@ -1,0 +1,41 @@
+<launch>
+  <!-- Arguments -->
+  <arg name="sim" default="true"/>
+  <arg name="robot_ip" default="192.168.1.100" unless="$(arg sim)"/>
+  <arg name="camera_id" default="0"/>
+  <arg name="model_path" default="$(find chess_robot_ros)/../../../../Model/Retrained_best.pt"/>
+  <arg name="engine_path" default="/usr/games/stockfish"/>
+  <arg name="use_current_system" default="true"/>
+  <arg name="use_previous_system" default="false"/>
+  
+  <!-- Project paths -->
+  <arg name="project_root" default="$(find chess_robot_ros)/../../../../.."/>
+  <arg name="opening_book_path" default="$(arg project_root)/resources/baron30.bin"/>
+  
+  <!-- Chess Robot ROS Wrapper - Uses your existing system -->
+  <node name="chess_robot_ros_wrapper" pkg="chess_robot_ros" type="chess_robot_ros_wrapper.py" output="screen">
+    <param name="project_root" value="$(arg project_root)"/>
+    <param name="sim" value="$(arg sim)"/>
+    <param name="camera_id" value="$(arg camera_id)"/>
+    <param name="model_path" value="$(arg model_path)"/>
+    <param name="engine_path" value="$(arg engine_path)"/>
+  </node>
+  
+  <!-- UR10e Robot Driver (only when not in sim mode) -->
+  <group unless="$(arg sim)">
+    <include file="$(find ur_robot_driver)/launch/ur10e_bringup.launch">
+      <arg name="robot_ip" value="$(arg robot_ip)"/>
+    </include>
+  </group>
+  
+  <!-- Robotiq Gripper Driver -->
+  <include file="$(find robotiq_2f_gripper_control)/launch/robotiq_action_server.launch"/>
+  
+  <!-- Visualization (simulation mode) -->
+  <group if="$(arg sim)">
+    <param name="robot_description" command="$(find xacro)/xacro $(find ur_description)/urdf/ur10e.urdf.xacro"/>
+    <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher"/>
+    <node name="joint_state_publisher" pkg="joint_state_publisher" type="joint_state_publisher"/>
+  </group>
+  
+</launch>

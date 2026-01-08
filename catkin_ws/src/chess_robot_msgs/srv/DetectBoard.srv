@@ -1,0 +1,8 @@
+# Request
+sensor_msgs/Image image
+---
+# Response
+bool success
+chess_robot_msgs/ChessBoard board_state
+chess_robot_msgs/BoardCorners corners
+string error_message

@@ -1,0 +1,8 @@
+# Request
+sensor_msgs/Image image
+chess_robot_msgs/BoardCorners corners
+---
+# Response
+bool success
+chess_robot_msgs/PiecePosition[] pieces
+string error_message

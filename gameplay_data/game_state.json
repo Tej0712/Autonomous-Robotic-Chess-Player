@@ -1,0 +1,18 @@
+{
+  "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "move_history": [],
+  "user_color": "white",
+  "game_active": true,
+  "last_detected_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "consecutive_failures": 0,
+  "fallback_active": false,
+  "timestamp": 1762823772.70698,
+  "stats": {
+    "frames_processed": 0,
+    "moves_detected": 0,
+    "moves_validated": 0,
+    "fallback_activations": 0,
+    "detection_errors": 0,
+    "avg_processing_time": 0.0
+  }
+}
